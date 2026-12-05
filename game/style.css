@@ -1,0 +1,53 @@
+/* Drift Survey — cockpit styling. All hand-written, no external assets. */
+:root {
+  --ink: #dceeff;
+  --dim: #8fb4cc;
+  --panel: #0d1b2a;
+  --panel-edge: #2b4a67;
+  --accent: #ffc857;
+  --good: #7be0a3;
+  --bad: #ff7a7a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #060b14; color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#frame { max-width: 1240px; margin: 0 auto; padding: 10px 12px 8px; }
+#hud { display: flex; align-items: center; gap: 26px; background: var(--panel);
+  border: 1px solid var(--panel-edge); border-radius: 8px; padding: 8px 16px; }
+.brand { font-weight: 800; letter-spacing: 3px; color: var(--accent); font-size: 19px; }
+.stat { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.stat label { color: var(--dim); font-size: 11px; letter-spacing: 1.5px; }
+.stat .num { font-weight: 700; font-size: 16px; min-width: 34px; }
+.bar { width: 130px; height: 12px; background: #132c42; border: 1px solid var(--panel-edge); border-radius: 6px; overflow: hidden; }
+#fuel-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ffb347, #ffc857); }
+#fuel-num { font-weight: 700; font-size: 16px; }
+#stage { position: relative; display: flex; gap: 10px; margin-top: 10px; }
+#view { flex: none; width: 920px; height: 600px; background: #04070f; border: 1px solid var(--panel-edge); border-radius: 8px; cursor: crosshair; }
+#side { width: 268px; display: flex; flex-direction: column; gap: 10px; }
+#side section { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px; padding: 10px 12px; }
+#side h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: 2px; color: var(--dim); }
+#nav-name { margin: 0 0 4px; font-weight: 700; color: var(--accent); font-size: 15px; }
+#nav-info { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+#minimap { display: block; background: #04070f; border-radius: 4px; }
+#logbox { flex: 1; min-height: 150px; }
+#log { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.5; }
+#log li { padding: 4px 0; border-bottom: 1px dashed #1d3a52; }
+#log li b { color: var(--good); }
+#log li .sol { color: var(--dim); font-size: 11px; }
+#banner { position: absolute; left: 50%; top: 54px; transform: translateX(-50%);
+  background: rgba(9, 26, 20, 0.92); border: 1px solid var(--good); color: #d9ffe9;
+  padding: 10px 18px; border-radius: 8px; font-size: 15px; max-width: 560px; text-align: center; z-index: 5; }
+#banner.hidden { display: none; }
+#overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 6, 12, 0.72); z-index: 6; border-radius: 8px; }
+#overlay.hidden { display: none; }
+#overlay-card { text-align: center; max-width: 560px; padding: 28px 34px; background: var(--panel);
+  border: 1px solid var(--panel-edge); border-radius: 12px; }
+#overlay-card h1 { margin: 0 0 10px; letter-spacing: 4px; color: var(--accent); font-size: 30px; }
+#overlay-text { font-size: 15px; line-height: 1.6; }
+#overlay-btn { margin-top: 10px; font-size: 16px; font-weight: 700; padding: 10px 22px; border: 0;
+  border-radius: 8px; background: var(--accent); color: #231a02; cursor: pointer; }
+#overlay-btn:hover { background: #ffd57e; }
+.keys { color: var(--dim); font-size: 12px; margin-top: 14px; }
+#hint { margin-top: 8px; color: var(--dim); font-size: 12.5px; text-align: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
